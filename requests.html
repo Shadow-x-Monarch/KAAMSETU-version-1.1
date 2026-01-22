@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Requests</title>
+  <link rel="stylesheet" href="css-style.css">
+</head>
+<body>
+
+<h2 class="center">Service Requests</h2>
+
+<div id="list"></div>
+
+<div class="center">
+  <a href="index.html">Back to Home</a>
+</div>
+
+<script>
+  let requests = JSON.parse(localStorage.getItem("requests")) || [];
+  let output = "";
+
+  requests.forEach((r) => {
+    output += `
+      <div class="card">
+        <strong>${r.service}</strong><br>
+        Name: ${r.name}<br>
+        Location: ${r.location}<br>
+        Time: ${r.time}
+      </div>
+    `;
+  });
+
+  document.getElementById("list").innerHTML = output || "No requests yet.";
+</script>
+
+</body>
+</html>
